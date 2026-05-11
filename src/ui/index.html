@@ -1,0 +1,513 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>handlabel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<style>
+  :root {
+    --bg: #0f1419;
+    --panel: #1a1f29;
+    --panel2: #232936;
+    --text: #e0e6ed;
+    --muted: #8b94a3;
+    --accent: #5294e2;
+    --danger: #e25252;
+    --good: #5eb37d;
+    --warn: #e2a852;
+    --border: #2c3344;
+    --code: #cfd8e3;
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    font-size: 14px;
+  }
+  body { display: flex; flex-direction: column; }
+  header {
+    background: var(--panel); border-bottom: 1px solid var(--border);
+    padding: 8px 16px; display: flex; align-items: center; gap: 16px;
+  }
+  header h1 { font-size: 14px; margin: 0; font-weight: 600; }
+  .progress {
+    flex: 1; display: flex; gap: 12px; align-items: center;
+    color: var(--muted); font-size: 12px;
+  }
+  .progress .bar {
+    flex: 1; height: 4px; background: var(--panel2); border-radius: 2px; overflow: hidden;
+  }
+  .progress .bar > div { height: 100%; background: var(--accent); transition: width 200ms; }
+  .strata-counts { display: flex; gap: 12px; flex-wrap: wrap; }
+  .strata-counts span { color: var(--muted); }
+  .strata-counts b { color: var(--text); margin-right: 2px; }
+
+  main {
+    flex: 1; display: grid;
+    grid-template-columns: 280px 1fr 360px;
+    overflow: hidden;
+  }
+  .sidebar {
+    background: var(--panel); border-right: 1px solid var(--border);
+    overflow-y: auto; padding: 12px;
+  }
+  .sidebar h2 { font-size: 11px; margin: 0 0 6px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+  .sample-list { list-style: none; margin: 0 0 16px; padding: 0; }
+  .sample-list li {
+    padding: 6px 8px; border-radius: 4px; cursor: pointer; font-size: 12px;
+    display: flex; align-items: center; gap: 6px; color: var(--muted);
+  }
+  .sample-list li:hover { background: var(--panel2); color: var(--text); }
+  .sample-list li.active { background: var(--accent); color: white; }
+  .sample-list li .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--panel2); flex-shrink: 0; }
+  .sample-list li.r-good .dot { background: var(--good); }
+  .sample-list li.r-danger .dot { background: var(--danger); }
+  .sample-list li.r-warn .dot { background: var(--warn); }
+  .sample-list li.r-accent .dot { background: var(--accent); }
+  .sample-list li.r-muted .dot { background: var(--muted); }
+  .sample-list li .stratum-badge { font-size: 9px; color: var(--muted); margin-left: auto; }
+
+  .content { overflow-y: auto; padding: 16px 20px; }
+
+  .rubric {
+    background: var(--panel2); border: 1px solid var(--border); border-radius: 6px;
+    padding: 10px 14px; margin-bottom: 16px; font-size: 12px;
+  }
+  .rubric h3 { margin: 0 0 6px; font-size: 12px; color: var(--accent); }
+  details summary { cursor: pointer; color: var(--accent); }
+  details[open] summary { margin-bottom: 6px; }
+  .rubric-body { color: var(--muted); }
+  .rubric-body p { margin: 6px 0; }
+
+  .meta { display: grid; grid-template-columns: 100px 1fr; gap: 4px 12px; margin-bottom: 14px; font-size: 12px; }
+  .meta dt { color: var(--muted); }
+  .meta dd { margin: 0; word-break: break-word; }
+
+  .title-row { display: flex; align-items: baseline; gap: 8px; margin: 4px 0 12px; flex-wrap: wrap; }
+  .title-row .subject { font-size: 16px; font-weight: 600; }
+
+  .body-block {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 6px;
+    padding: 12px 14px;
+    white-space: pre-wrap; word-break: break-word;
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 12px; line-height: 1.5; color: var(--code);
+    max-height: 60vh; overflow-y: auto;
+  }
+
+  .annotations { margin-top: 12px; font-size: 12px; }
+  .annotations h4 { margin: 0 0 4px; color: var(--muted); font-size: 11px; text-transform: uppercase; }
+  .annotations ul { list-style: none; padding: 0; margin: 0; }
+  .annotations li { padding: 3px 6px; background: var(--panel); border: 1px solid var(--border); border-radius: 4px; margin-bottom: 3px; font-family: ui-monospace, monospace; word-break: break-all; }
+  .annotations li b { color: var(--warn); margin-right: 6px; }
+  .annotations li .label-tag { color: var(--muted); font-size: 10px; margin-right: 6px; text-transform: uppercase; }
+
+  .verdict-panel {
+    margin-top: 16px; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 6px; padding: 12px 14px;
+  }
+  .verdict-panel h3 { margin: 0 0 6px; font-size: 12px; color: var(--accent); text-transform: uppercase; letter-spacing: 1px; }
+  .severity-badge { display: inline-block; padding: 2px 8px; border-radius: 3px; font-size: 11px; font-weight: 600; margin-right: 8px; }
+  .sev-good { background: var(--good); color: white; }
+  .sev-warn { background: var(--warn); color: black; }
+  .sev-danger { background: var(--danger); color: white; }
+  .sev-accent { background: var(--accent); color: white; }
+  .sev-muted { background: var(--panel2); color: var(--muted); }
+  .signal { font-size: 12px; padding: 4px 0; border-top: 1px dashed var(--border); }
+  .signal:first-child { border-top: none; }
+  .signal b { color: var(--accent); }
+
+  .decision-panel { background: var(--panel); border-left: 1px solid var(--border); padding: 16px; overflow-y: auto; }
+  .decision-panel h3 { margin: 0 0 8px; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  .decision-btns { display: grid; gap: 6px; margin-bottom: 16px; }
+  .decision-btn {
+    border: 1px solid var(--border); background: var(--panel2); color: var(--text);
+    padding: 10px 12px; border-radius: 4px; cursor: pointer; font-size: 13px;
+    font-weight: 500;
+    text-align: left;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 100ms;
+  }
+  .decision-btn:hover { background: var(--bg); }
+  .decision-btn.active.c-danger { background: var(--danger); border-color: var(--danger); color: white; }
+  .decision-btn.active.c-good { background: var(--good); border-color: var(--good); color: white; }
+  .decision-btn.active.c-warn { background: var(--warn); border-color: var(--warn); color: black; }
+  .decision-btn.active.c-accent { background: var(--accent); border-color: var(--accent); color: white; }
+  .decision-btn.active.c-muted { background: var(--muted); border-color: var(--muted); color: black; }
+  .decision-btn .kbd { font-size: 10px; opacity: 0.6; background: rgba(0,0,0,0.2); padding: 1px 4px; border-radius: 2px; }
+
+  .field { margin-bottom: 12px; font-size: 12px; }
+  .field label { display: block; color: var(--muted); margin-bottom: 4px; }
+  .field input, .field select, .field textarea {
+    width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+    border-radius: 4px; padding: 6px 8px; font-size: 12px; font-family: inherit;
+  }
+  .field textarea { min-height: 60px; resize: vertical; }
+
+  .radio-group { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .radio-group button {
+    background: var(--panel2); border: 1px solid var(--border); color: var(--text);
+    padding: 6px; border-radius: 4px; cursor: pointer; font-size: 11px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .radio-group button.active { background: var(--accent); color: white; border-color: var(--accent); }
+  .radio-group button:hover:not(.active) { background: var(--bg); }
+  .radio-group button .kbd { font-size: 9px; opacity: 0.6; margin-left: 4px; }
+
+  .nav { display: flex; gap: 6px; margin-top: 16px; }
+  .nav button {
+    flex: 1; padding: 8px; background: var(--panel2); border: 1px solid var(--border);
+    color: var(--text); cursor: pointer; border-radius: 4px;
+  }
+  .nav button:hover { background: var(--bg); }
+  .nav button.primary { background: var(--accent); border-color: var(--accent); color: white; }
+  .nav button.primary:hover { background: #3a7cc4; }
+
+  .empty { color: var(--muted); padding: 32px; text-align: center; }
+
+  .stratum-tag {
+    display: inline-block; padding: 1px 6px; border-radius: 3px; font-size: 10px;
+    background: var(--panel2); color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px;
+  }
+  .help-row { margin-top: 16px; font-size: 11px; color: var(--muted); line-height: 1.5; }
+  .help-row .kbd { background: var(--panel2); padding: 1px 4px; border-radius: 2px; font-family: ui-monospace, monospace; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="project-name">handlabel</h1>
+  <div class="progress">
+    <span id="progress-text">— / —</span>
+    <div class="bar"><div id="progress-bar" style="width:0%"></div></div>
+    <div class="strata-counts" id="strata-counts"></div>
+  </div>
+</header>
+
+<main>
+  <aside class="sidebar">
+    <h2>Samples</h2>
+    <ul class="sample-list" id="sample-list"></ul>
+  </aside>
+
+  <section class="content" id="content">
+    <div class="empty">Loading…</div>
+  </section>
+
+  <aside class="decision-panel" id="decision-panel">
+    <div class="empty">No sample loaded.</div>
+  </aside>
+</main>
+
+<script>
+"use strict";
+
+let state = null;
+let config = null;
+let currentId = null;
+let currentLabel = null;
+let pendingChanges = {};
+
+const COLOR_MAP = { good: "c-good", warn: "c-warn", danger: "c-danger", accent: "c-accent", muted: "c-muted" };
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+  })[c]);
+}
+
+async function fetchState() {
+  const r = await fetch("/api/state");
+  if (!r.ok) throw new Error("failed to fetch state");
+  state = await r.json();
+  config = state.config;
+  document.title = `handlabel — ${config.name}`;
+  document.getElementById("project-name").textContent = config.name;
+  renderProgress();
+  renderSampleList();
+}
+
+function renderProgress() {
+  document.getElementById("progress-text").textContent = `${state.reviewed} / ${state.total}`;
+  const pct = state.total ? (state.reviewed / state.total) * 100 : 0;
+  document.getElementById("progress-bar").style.width = pct + "%";
+  const sc = document.getElementById("strata-counts");
+  sc.innerHTML = "";
+  const order = config.strata && config.strata.length > 0 ? config.strata : Object.keys(state.strata).sort();
+  for (const s of order) {
+    const c = state.strata[s];
+    if (!c) continue;
+    const el = document.createElement("span");
+    el.innerHTML = `${esc(s)}: <b>${c.reviewed}/${c.total}</b>`;
+    sc.appendChild(el);
+  }
+}
+
+function colorForDecision(decisionKey) {
+  if (!config || !config.decision) return "muted";
+  const opt = config.decision.options.find((o) => o.key === decisionKey);
+  return opt && opt.color ? opt.color : "muted";
+}
+
+function renderSampleList() {
+  const ul = document.getElementById("sample-list");
+  ul.innerHTML = "";
+  for (const s of state.samples) {
+    const li = document.createElement("li");
+    if (s.id === currentId) li.classList.add("active");
+    if (s.reviewed) {
+      const color = colorForDecision(s.decision);
+      li.classList.add(`r-${color}`);
+    }
+    const title = (s.title || s.id || "(no title)").slice(0, 40);
+    li.innerHTML = `
+      <span class="dot"></span>
+      <span>${esc(title)}</span>
+      <span class="stratum-badge">${esc(s.stratum)}</span>
+    `;
+    li.addEventListener("click", () => loadSample(s.id));
+    ul.appendChild(li);
+  }
+}
+
+async function loadSample(id) {
+  if (Object.keys(pendingChanges).length > 0 && currentId) {
+    await flushPending();
+  }
+  const r = await fetch(`/api/sample/${encodeURIComponent(id)}`);
+  if (!r.ok) return;
+  const data = await r.json();
+  currentId = id;
+  currentLabel = { ...data.label };
+  pendingChanges = {};
+  renderSampleList();
+  renderContent(data.item);
+  renderDecisionPanel();
+}
+
+function renderContent(item) {
+  const c = document.getElementById("content");
+  const verdict = item.verdict || null;
+  const verdictColor = verdict && verdict.color ? `sev-${verdict.color}` : "sev-muted";
+  const verdictHtml = verdict
+    ? `<div>
+         <span class="stratum-tag">${esc(item.stratum)}</span>
+         ${verdict.label ? `<span class="severity-badge ${verdictColor}">${esc(verdict.label)}${verdict.score !== undefined ? ` (${verdict.score})` : ""}</span>` : ""}
+       </div>`
+    : `<div><span class="stratum-tag">${esc(item.stratum)}</span></div>`;
+
+  const metaEntries = Object.entries(item.meta || {});
+  const metaHtml = metaEntries.length
+    ? `<dl class="meta">${metaEntries.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>`
+    : "";
+
+  const annotations = item.annotations || [];
+  const annHtml = annotations.length
+    ? `<div class="annotations">
+         <h4>Annotations (${annotations.length})</h4>
+         <ul>${annotations.map((a) =>
+           `<li><span class="label-tag">${esc(a.label)}</span>${a.tag ? `<b>${esc(a.tag)}</b>` : ""}${esc(a.value)}</li>`
+         ).join("")}</ul>
+       </div>`
+    : "";
+
+  const signals = (verdict && verdict.signals) || [];
+  const signalsHtml = verdict
+    ? `<div class="verdict-panel">
+         <h3>Classifier verdict</h3>
+         ${signals.length === 0
+            ? `<div class="signal" style="color: var(--muted)">No signals fired.</div>`
+            : signals.map((s) => `<div class="signal"><b>${esc(s.name)}</b>${s.weight !== undefined ? ` (+${s.weight})` : ""}${s.description ? ` — ${esc(s.description)}` : ""}</div>`).join("")
+          }
+       </div>`
+    : "";
+
+  const rubricHtml = config.rubric
+    ? `<div class="rubric">
+         <details>
+           <summary><strong>Rubric</strong></summary>
+           <div class="rubric-body"><p>${esc(config.rubric).replace(/\n\n/g, "</p><p>").replace(/\n/g, "<br>")}</p></div>
+         </details>
+       </div>`
+    : "";
+
+  c.innerHTML = `
+    ${rubricHtml}
+    ${verdictHtml}
+    ${item.title ? `<div class="title-row"><span class="subject">${esc(item.title)}</span></div>` : ""}
+    ${metaHtml}
+    ${item.body ? `<div class="body-block">${esc(item.body)}</div>` : ""}
+    ${annHtml}
+    ${signalsHtml}
+  `;
+}
+
+function renderDecisionPanel() {
+  const panel = document.getElementById("decision-panel");
+  const decisionField = (config.decision && config.decision.field) || "decision";
+  const currentDecision = currentLabel.decision;
+  const currentFields = currentLabel.fields || {};
+
+  const decisionBtnHtml = config.decision.options.map((opt) => {
+    const colorClass = COLOR_MAP[opt.color] || "c-muted";
+    const active = currentDecision === opt.key ? "active" : "";
+    const label = opt.label || opt.key;
+    const sc = opt.shortcut ? `<span class="kbd">${esc(opt.shortcut)}</span>` : "";
+    return `<button class="decision-btn ${colorClass} ${active}" data-decision="${esc(opt.key)}">${esc(label)}${sc}</button>`;
+  }).join("");
+
+  const customFieldsHtml = (config.fields || []).map((f) => {
+    if (f.type === "radio") {
+      const opts = f.options.map((o) => {
+        const active = currentFields[f.name] === o.key ? "active" : "";
+        const label = o.label || o.key;
+        const sc = o.shortcut ? `<span class="kbd">${esc(o.shortcut)}</span>` : "";
+        return `<button data-field="${esc(f.name)}" data-value="${esc(o.key)}" class="${active}">${esc(label)}${sc}</button>`;
+      }).join("");
+      return `<div class="field">
+        <label>${esc(f.label)}</label>
+        <div class="radio-group">${opts}</div>
+      </div>`;
+    }
+    if (f.type === "text") {
+      const placeholder = f.placeholder || "";
+      return `<div class="field">
+        <label>${esc(f.label)}</label>
+        <input id="field-${esc(f.name)}" type="text" placeholder="${esc(placeholder)}" value="${esc(currentFields[f.name] || "")}" />
+      </div>`;
+    }
+    if (f.type === "textarea") {
+      const placeholder = f.placeholder || "";
+      return `<div class="field">
+        <label>${esc(f.label)}</label>
+        <textarea id="field-${esc(f.name)}" placeholder="${esc(placeholder)}">${esc(currentFields[f.name] || "")}</textarea>
+      </div>`;
+    }
+    return "";
+  }).join("");
+
+  panel.innerHTML = `
+    <h3>${esc(config.decision.label || "Decision")}</h3>
+    <div class="decision-btns">${decisionBtnHtml}</div>
+    ${customFieldsHtml}
+    <div class="nav">
+      <button id="prev-btn">← Prev</button>
+      <button id="next-btn" class="primary">Save + Next →</button>
+    </div>
+    <div class="help-row">
+      <strong>Keys:</strong>
+      ${config.decision.options.filter((o) => o.shortcut).map((o) => `<span class="kbd">${esc(o.shortcut)}</span>=${esc(o.label || o.key)}`).join("  ")}
+      ${(config.fields || []).flatMap((f) => f.type === "radio" ? f.options.filter((o) => o.shortcut).map((o) => `  <span class="kbd">${esc(o.shortcut)}</span>=${esc(o.label || o.key)}`) : []).join("")}
+      <br><span class="kbd">N</span> / <span class="kbd">→</span> next  <span class="kbd">P</span> / <span class="kbd">←</span> prev
+    </div>
+  `;
+
+  panel.querySelectorAll("[data-decision]").forEach((btn) => {
+    btn.addEventListener("click", (e) => setDecision(e.currentTarget.dataset.decision));
+  });
+  panel.querySelectorAll(".radio-group [data-field]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      const target = e.currentTarget;
+      setField(target.dataset.field, target.dataset.value);
+    });
+  });
+  (config.fields || []).filter((f) => f.type === "text" || f.type === "textarea").forEach((f) => {
+    const el = document.getElementById(`field-${f.name}`);
+    if (el) {
+      el.addEventListener("input", () => {
+        pendingChanges.fields = { ...(pendingChanges.fields || {}), [f.name]: el.value };
+      });
+    }
+  });
+  document.getElementById("prev-btn").addEventListener("click", gotoPrev);
+  document.getElementById("next-btn").addEventListener("click", saveAndNext);
+}
+
+function setDecision(key) {
+  pendingChanges.decision = key;
+  currentLabel.decision = key;
+  renderDecisionPanel();
+}
+
+function setField(name, value) {
+  if (!pendingChanges.fields) pendingChanges.fields = {};
+  pendingChanges.fields[name] = value;
+  if (!currentLabel.fields) currentLabel.fields = {};
+  currentLabel.fields[name] = value;
+  renderDecisionPanel();
+}
+
+async function flushPending() {
+  if (!currentId || Object.keys(pendingChanges).length === 0) return;
+  await fetch(`/api/sample/${encodeURIComponent(currentId)}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(pendingChanges),
+  });
+  pendingChanges = {};
+  await fetchState();
+}
+
+async function saveAndNext() { await flushPending(); gotoNext(); }
+
+function gotoNext() {
+  if (!state) return;
+  const idx = state.samples.findIndex((s) => s.id === currentId);
+  for (let i = idx + 1; i < state.samples.length; i++) {
+    if (!state.samples[i].reviewed) return loadSample(state.samples[i].id);
+  }
+  for (let i = 0; i < idx; i++) {
+    if (!state.samples[i].reviewed) return loadSample(state.samples[i].id);
+  }
+  if (idx + 1 < state.samples.length) loadSample(state.samples[idx + 1].id);
+}
+
+function gotoPrev() {
+  if (!state) return;
+  const idx = state.samples.findIndex((s) => s.id === currentId);
+  if (idx > 0) loadSample(state.samples[idx - 1].id);
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA") return;
+  if (!config) return;
+
+  // Decision shortcuts
+  for (const opt of config.decision.options) {
+    if (opt.shortcut && e.key.toLowerCase() === opt.shortcut.toLowerCase()) {
+      setDecision(opt.key);
+      e.preventDefault();
+      return;
+    }
+  }
+  // Custom radio-field shortcuts
+  for (const f of config.fields || []) {
+    if (f.type !== "radio") continue;
+    for (const o of f.options) {
+      if (o.shortcut && e.key.toLowerCase() === o.shortcut.toLowerCase()) {
+        setField(f.name, o.key);
+        e.preventDefault();
+        return;
+      }
+    }
+  }
+  // Navigation
+  if (e.key === "n" || e.key === "N" || e.key === "ArrowRight") { saveAndNext(); e.preventDefault(); }
+  else if (e.key === "p" || e.key === "P" || e.key === "ArrowLeft") { gotoPrev(); e.preventDefault(); }
+});
+
+(async () => {
+  try {
+    await fetchState();
+    const firstUnreviewed = state.samples.find((s) => !s.reviewed);
+    if (firstUnreviewed) loadSample(firstUnreviewed.id);
+    else if (state.samples.length > 0) loadSample(state.samples[0].id);
+    else document.getElementById("content").innerHTML = `<div class="empty">No samples in this project.<br><br>Drop <code>&lt;id&gt;.parsed.json</code> files into the data directory and reload.</div>`;
+  } catch (e) {
+    document.getElementById("content").innerHTML = `<div class="empty">Error: ${esc(e.message || e)}</div>`;
+  }
+})();
+</script>
+</body>
+</html>
