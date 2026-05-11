@@ -1,0 +1,30 @@
+{
+  "id": "msg_012",
+  "stratum": "tp",
+  "title": "Your package is delayed click here to reschedule delivery http://parcel.delivery",
+  "meta": {
+    "Predicted": "spam",
+    "Actual (claimed label)": "spam",
+    "Confidence": "0.94"
+  },
+  "body": "Your package is delayed click here to reschedule delivery http://parcel.delivery-now.cf",
+  "annotations": [
+    {
+      "label": "URL",
+      "value": "http://parcel.delivery-now.cf",
+      "tag": "parcel.delivery-now.cf"
+    }
+  ],
+  "verdict": {
+    "label": "spam",
+    "score": 94,
+    "color": "danger",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 94,
+        "description": "Predicted \"spam\" with confidence 0.94"
+      }
+    ]
+  }
+}

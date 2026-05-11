@@ -1,0 +1,23 @@
+{
+  "id": "msg_003",
+  "stratum": "tn",
+  "title": "Your Amazon order #114-7283919 has shipped. Tracking: 1Z999AA10123456784",
+  "meta": {
+    "Predicted": "ham",
+    "Actual (claimed label)": "ham",
+    "Confidence": "0.91"
+  },
+  "body": "Your Amazon order #114-7283919 has shipped. Tracking: 1Z999AA10123456784",
+  "verdict": {
+    "label": "ham",
+    "score": 91,
+    "color": "muted",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 91,
+        "description": "Predicted \"ham\" with confidence 0.91"
+      }
+    ]
+  }
+}

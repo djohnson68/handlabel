@@ -1,0 +1,30 @@
+{
+  "id": "msg_013",
+  "stratum": "fn",
+  "title": "Office365 unusual sign-in detected. Confirm activity: http://login.microsoft.sup",
+  "meta": {
+    "Predicted": "ham",
+    "Actual (claimed label)": "spam",
+    "Confidence": "0.71"
+  },
+  "body": "Office365 unusual sign-in detected. Confirm activity: http://login.microsoft.support.tk",
+  "annotations": [
+    {
+      "label": "URL",
+      "value": "http://login.microsoft.support.tk",
+      "tag": "login.microsoft.support.tk"
+    }
+  ],
+  "verdict": {
+    "label": "ham",
+    "score": 71,
+    "color": "muted",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 71,
+        "description": "Predicted \"ham\" with confidence 0.71"
+      }
+    ]
+  }
+}

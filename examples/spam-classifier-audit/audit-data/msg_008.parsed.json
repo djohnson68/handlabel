@@ -1,0 +1,23 @@
+{
+  "id": "msg_008",
+  "stratum": "fn",
+  "title": "URGENT: wire $48,000 to account 5841-9923 for vendor payment, CEO request",
+  "meta": {
+    "Predicted": "ham",
+    "Actual (claimed label)": "spam",
+    "Confidence": "0.62"
+  },
+  "body": "URGENT: wire $48,000 to account 5841-9923 for vendor payment, CEO request",
+  "verdict": {
+    "label": "ham",
+    "score": 62,
+    "color": "muted",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 62,
+        "description": "Predicted \"ham\" with confidence 0.62"
+      }
+    ]
+  }
+}

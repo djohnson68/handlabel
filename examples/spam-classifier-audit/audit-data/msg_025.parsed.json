@@ -1,0 +1,30 @@
+{
+  "id": "msg_025",
+  "stratum": "tp",
+  "title": "Your IRS refund of $3,847 is pending verify identity http://irs-refund.us/verify",
+  "meta": {
+    "Predicted": "spam",
+    "Actual (claimed label)": "spam",
+    "Confidence": "0.97"
+  },
+  "body": "Your IRS refund of $3,847 is pending verify identity http://irs-refund.us/verify",
+  "annotations": [
+    {
+      "label": "URL",
+      "value": "http://irs-refund.us/verify",
+      "tag": "irs-refund.us"
+    }
+  ],
+  "verdict": {
+    "label": "spam",
+    "score": 97,
+    "color": "danger",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 97,
+        "description": "Predicted \"spam\" with confidence 0.97"
+      }
+    ]
+  }
+}

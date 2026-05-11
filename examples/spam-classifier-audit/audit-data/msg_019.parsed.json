@@ -1,0 +1,23 @@
+{
+  "id": "msg_019",
+  "stratum": "fn",
+  "title": "Hi this is Maria from accounting, I need you to process a wire transfer urgently",
+  "meta": {
+    "Predicted": "ham",
+    "Actual (claimed label)": "spam",
+    "Confidence": "0.65"
+  },
+  "body": "Hi this is Maria from accounting, I need you to process a wire transfer urgently — call me back",
+  "verdict": {
+    "label": "ham",
+    "score": 65,
+    "color": "muted",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 65,
+        "description": "Predicted \"ham\" with confidence 0.65"
+      }
+    ]
+  }
+}

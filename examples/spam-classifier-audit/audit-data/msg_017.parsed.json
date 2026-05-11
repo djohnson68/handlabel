@@ -1,0 +1,30 @@
+{
+  "id": "msg_017",
+  "stratum": "tp",
+  "title": "You have 1 new voicemail click to listen http://voicemail-portal.ru/play",
+  "meta": {
+    "Predicted": "spam",
+    "Actual (claimed label)": "spam",
+    "Confidence": "0.96"
+  },
+  "body": "You have 1 new voicemail click to listen http://voicemail-portal.ru/play",
+  "annotations": [
+    {
+      "label": "URL",
+      "value": "http://voicemail-portal.ru/play",
+      "tag": "voicemail-portal.ru"
+    }
+  ],
+  "verdict": {
+    "label": "spam",
+    "score": 96,
+    "color": "danger",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 96,
+        "description": "Predicted \"spam\" with confidence 0.96"
+      }
+    ]
+  }
+}

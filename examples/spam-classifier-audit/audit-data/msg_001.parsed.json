@@ -1,0 +1,23 @@
+{
+  "id": "msg_001",
+  "stratum": "tn",
+  "title": "Hi team, quick update on Friday's deploy — pushed the migration script, all chec",
+  "meta": {
+    "Predicted": "ham",
+    "Actual (claimed label)": "ham",
+    "Confidence": "0.94"
+  },
+  "body": "Hi team, quick update on Friday's deploy — pushed the migration script, all checks green.",
+  "verdict": {
+    "label": "ham",
+    "score": 94,
+    "color": "muted",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 94,
+        "description": "Predicted \"ham\" with confidence 0.94"
+      }
+    ]
+  }
+}

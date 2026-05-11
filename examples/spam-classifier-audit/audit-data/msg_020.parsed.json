@@ -1,0 +1,23 @@
+{
+  "id": "msg_020",
+  "stratum": "tn",
+  "title": "Sprint planning moved to Thursday 10am. Calendar invite incoming.",
+  "meta": {
+    "Predicted": "ham",
+    "Actual (claimed label)": "ham",
+    "Confidence": "0.90"
+  },
+  "body": "Sprint planning moved to Thursday 10am. Calendar invite incoming.",
+  "verdict": {
+    "label": "ham",
+    "score": 90,
+    "color": "muted",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 90,
+        "description": "Predicted \"ham\" with confidence 0.90"
+      }
+    ]
+  }
+}

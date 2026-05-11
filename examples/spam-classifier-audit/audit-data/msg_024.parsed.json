@@ -1,0 +1,23 @@
+{
+  "id": "msg_024",
+  "stratum": "tn",
+  "title": "Following up on our chat — sending the proposal Monday morning.",
+  "meta": {
+    "Predicted": "ham",
+    "Actual (claimed label)": "ham",
+    "Confidence": "0.92"
+  },
+  "body": "Following up on our chat — sending the proposal Monday morning.",
+  "verdict": {
+    "label": "ham",
+    "score": 92,
+    "color": "muted",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 92,
+        "description": "Predicted \"ham\" with confidence 0.92"
+      }
+    ]
+  }
+}

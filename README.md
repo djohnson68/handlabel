@@ -197,13 +197,28 @@ handlabel report [--dir DIR] [--json PATH]
 
 ## Producing `.parsed.json` files
 
-handlabel is data-source-agnostic. You write a small pipeline that emits `<id>.parsed.json` files into the data directory. Common patterns:
+handlabel is data-source-agnostic. You write a small pipeline that emits `<id>.parsed.json` files into the data directory.
 
-**From email/.eml files** — see [`examples/phishing-audit/`](examples/phishing-audit/) for the worked example that started this tool.
+### Worked example
 
-**From CSV/Parquet** — one row per `.parsed.json`. Use `id` as a stable key like `row_<rownum>` or a hash.
+[`examples/spam-classifier-audit/`](examples/spam-classifier-audit/) — a complete end-to-end example: 25 SMS-style messages in a CSV with classifier predictions and claimed labels, an `ingest.ts` script that buckets rows into TP/FP/TN/FN strata and writes parsed.json files, and a `handlabel.config.json` with two Wilson-CI gates ("was the classifier correct?" + "is the dataset label right?"). Clone the repo and run `bun run examples/spam-classifier-audit/ingest.ts && bun run src/cli.ts serve --dir examples/spam-classifier-audit/audit-data` to see it.
+
+### Common patterns
+
+**From CSV/Parquet** — one row per `.parsed.json`. Use `id` as a stable key like `row_<rownum>` or a content hash. See the example above.
+
+**From JSONL** — one JSON line per item; parse and emit one `.parsed.json` per line.
+
+**From email/.eml files** — strip HTML server-side in your pipeline; put text in `body`, headers in `meta`, URLs in `annotations`. (handlabel does NOT parse raw emails itself for safety — your pipeline owns that.)
 
 **From a classifier output log** — run your classifier, capture verdict + signals per item, drop into `verdict.signals[]` in the parsed file.
+
+### Type-safe ingest scripts
+
+```typescript
+import { writeFileSync } from "node:fs";
+import type { ParsedItem } from "handlabel";
+```
 
 **Stratified sampling** is your responsibility — handlabel doesn't sample for you, it audits whatever you point it at. A typical TS snippet:
 

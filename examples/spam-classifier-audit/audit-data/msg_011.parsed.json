@@ -1,0 +1,23 @@
+{
+  "id": "msg_011",
+  "stratum": "tn",
+  "title": "Pull request #347 ready for review — adds rate limiting to /api/scan",
+  "meta": {
+    "Predicted": "ham",
+    "Actual (claimed label)": "ham",
+    "Confidence": "0.96"
+  },
+  "body": "Pull request #347 ready for review — adds rate limiting to /api/scan",
+  "verdict": {
+    "label": "ham",
+    "score": 96,
+    "color": "muted",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 96,
+        "description": "Predicted \"ham\" with confidence 0.96"
+      }
+    ]
+  }
+}

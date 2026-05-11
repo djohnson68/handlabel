@@ -1,0 +1,23 @@
+{
+  "id": "msg_005",
+  "stratum": "tn",
+  "title": "Let's grab lunch tomorrow? That new ramen place opened.",
+  "meta": {
+    "Predicted": "ham",
+    "Actual (claimed label)": "ham",
+    "Confidence": "0.89"
+  },
+  "body": "Let's grab lunch tomorrow? That new ramen place opened.",
+  "verdict": {
+    "label": "ham",
+    "score": 89,
+    "color": "muted",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 89,
+        "description": "Predicted \"ham\" with confidence 0.89"
+      }
+    ]
+  }
+}

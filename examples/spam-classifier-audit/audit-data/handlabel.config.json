@@ -1,0 +1,33 @@
+{
+  "name": "Spam classifier audit (example)",
+  "description": "Audit 25 spam/ham classifier predictions; verify the labels and the classifier's verdict on each.",
+  "decision": {
+    "field": "decision",
+    "label": "Was the classifier's prediction correct?",
+    "options": [
+      { "key": "yes", "value": true, "label": "Correct", "shortcut": "1", "color": "good" },
+      { "key": "no", "value": false, "label": "Incorrect", "shortcut": "2", "color": "danger" },
+      { "key": "unclear", "value": "unclear", "label": "Unclear", "shortcut": "3", "color": "warn" }
+    ]
+  },
+  "fields": [
+    {
+      "type": "radio",
+      "name": "label_correct",
+      "label": "Is the claimed actual label right?",
+      "options": [
+        { "key": "yes", "shortcut": "Y" },
+        { "key": "no", "shortcut": "N" },
+        { "key": "unclear", "shortcut": "U" }
+      ]
+    },
+    { "type": "text", "name": "tag", "label": "Tag (optional pattern label)" },
+    { "type": "textarea", "name": "notes", "label": "Notes" }
+  ],
+  "rubric": "**Goal:** validate the classifier's verdict on each message AND the claimed ground-truth label.\n\n**Decision (correct/incorrect):** mark whether the classifier predicted the right class for this message, regardless of what the \"actual\" column says.\n\n**Label correctness:** mark whether the \"actual\" column appears to be the right label for this message. Disagreements here are evidence of label noise in the dataset.",
+  "strata": ["tp", "fn", "fp", "tn"],
+  "thresholds": [
+    { "name": "classifier_correct", "field": "decision", "target": "yes", "min_ci_lower": 0.80 },
+    { "name": "labels_correct", "field": "label_correct", "target": "yes", "min_ci_lower": 0.80 }
+  ]
+}

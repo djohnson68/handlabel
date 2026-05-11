@@ -1,0 +1,23 @@
+{
+  "id": "msg_023",
+  "stratum": "tp",
+  "title": "DISCOUNT MEDS no prescription needed lowest prices satisfaction guaranteed",
+  "meta": {
+    "Predicted": "spam",
+    "Actual (claimed label)": "spam",
+    "Confidence": "0.99"
+  },
+  "body": "DISCOUNT MEDS no prescription needed lowest prices satisfaction guaranteed",
+  "verdict": {
+    "label": "spam",
+    "score": 99,
+    "color": "danger",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 99,
+        "description": "Predicted \"spam\" with confidence 0.99"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "msg_014",
+  "stratum": "tn",
+  "title": "Coffee chat next week? Have a few questions about the platform team's roadmap.",
+  "meta": {
+    "Predicted": "ham",
+    "Actual (claimed label)": "ham",
+    "Confidence": "0.92"
+  },
+  "body": "Coffee chat next week? Have a few questions about the platform team's roadmap.",
+  "verdict": {
+    "label": "ham",
+    "score": 92,
+    "color": "muted",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 92,
+        "description": "Predicted \"ham\" with confidence 0.92"
+      }
+    ]
+  }
+}
