@@ -1,0 +1,30 @@
+{
+  "id": "msg_006",
+  "stratum": "tp",
+  "title": "Congratulations you won $5000 USD click to claim http://prize-now.cn",
+  "meta": {
+    "Predicted": "spam",
+    "Actual (claimed label)": "spam",
+    "Confidence": "0.98"
+  },
+  "body": "Congratulations you won $5000 USD click to claim http://prize-now.cn",
+  "annotations": [
+    {
+      "label": "URL",
+      "value": "http://prize-now.cn",
+      "tag": "prize-now.cn"
+    }
+  ],
+  "verdict": {
+    "label": "spam",
+    "score": 98,
+    "color": "danger",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 98,
+        "description": "Predicted \"spam\" with confidence 0.98"
+      }
+    ]
+  }
+}

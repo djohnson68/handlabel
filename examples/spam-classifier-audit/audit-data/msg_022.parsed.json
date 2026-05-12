@@ -1,0 +1,23 @@
+{
+  "id": "msg_022",
+  "stratum": "tn",
+  "title": "Status update on the auth refactor — middleware moved to fastify hooks, tests pa",
+  "meta": {
+    "Predicted": "ham",
+    "Actual (claimed label)": "ham",
+    "Confidence": "0.95"
+  },
+  "body": "Status update on the auth refactor — middleware moved to fastify hooks, tests passing.",
+  "verdict": {
+    "label": "ham",
+    "score": 95,
+    "color": "muted",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 95,
+        "description": "Predicted \"ham\" with confidence 0.95"
+      }
+    ]
+  }
+}

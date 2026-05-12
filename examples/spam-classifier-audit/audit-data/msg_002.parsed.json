@@ -1,0 +1,30 @@
+{
+  "id": "msg_002",
+  "stratum": "tp",
+  "title": "FREE iPHONE 15 PRO!!! CLICK NOW http://bit.ly/x9k1 — limited time!!1!",
+  "meta": {
+    "Predicted": "spam",
+    "Actual (claimed label)": "spam",
+    "Confidence": "0.99"
+  },
+  "body": "FREE iPHONE 15 PRO!!! CLICK NOW http://bit.ly/x9k1 — limited time!!1!",
+  "annotations": [
+    {
+      "label": "URL",
+      "value": "http://bit.ly/x9k1",
+      "tag": "bit.ly"
+    }
+  ],
+  "verdict": {
+    "label": "spam",
+    "score": 99,
+    "color": "danger",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 99,
+        "description": "Predicted \"spam\" with confidence 0.99"
+      }
+    ]
+  }
+}

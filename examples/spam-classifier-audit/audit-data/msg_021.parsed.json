@@ -1,0 +1,23 @@
+{
+  "id": "msg_021",
+  "stratum": "tp",
+  "title": "Win a free trip to Bahamas! Just enter your CC info to claim your prize",
+  "meta": {
+    "Predicted": "spam",
+    "Actual (claimed label)": "spam",
+    "Confidence": "0.99"
+  },
+  "body": "Win a free trip to Bahamas! Just enter your CC info to claim your prize",
+  "verdict": {
+    "label": "spam",
+    "score": 99,
+    "color": "danger",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 99,
+        "description": "Predicted \"spam\" with confidence 0.99"
+      }
+    ]
+  }
+}

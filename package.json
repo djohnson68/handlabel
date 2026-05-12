@@ -12,6 +12,13 @@
   "bin": {
     "handlabel": "./src/cli.ts"
   },
+  "main": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./schema": "./src/schema.ts",
+    "./stats": "./src/stats.ts",
+    "./storage": "./src/storage.ts"
+  },
   "files": [
     "src/",
     "README.md",

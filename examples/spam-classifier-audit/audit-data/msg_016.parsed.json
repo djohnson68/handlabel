@@ -1,0 +1,23 @@
+{
+  "id": "msg_016",
+  "stratum": "tn",
+  "title": "Invoice INV-2024-0847 attached for the consulting hours in March.",
+  "meta": {
+    "Predicted": "ham",
+    "Actual (claimed label)": "ham",
+    "Confidence": "0.94"
+  },
+  "body": "Invoice INV-2024-0847 attached for the consulting hours in March.",
+  "verdict": {
+    "label": "ham",
+    "score": 94,
+    "color": "muted",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 94,
+        "description": "Predicted \"ham\" with confidence 0.94"
+      }
+    ]
+  }
+}

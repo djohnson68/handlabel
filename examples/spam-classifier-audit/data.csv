@@ -1,0 +1,26 @@
+id,text,predicted,actual,confidence
+msg_001,"Hi team, quick update on Friday's deploy — pushed the migration script, all checks green.",ham,ham,0.94
+msg_002,"FREE iPHONE 15 PRO!!! CLICK NOW http://bit.ly/x9k1 — limited time!!1!",spam,spam,0.99
+msg_003,"Your Amazon order #114-7283919 has shipped. Tracking: 1Z999AA10123456784",ham,ham,0.91
+msg_004,"Dear customer your account will be suspended verify here http://bank-verify.tk/login",spam,spam,0.97
+msg_005,"Let's grab lunch tomorrow? That new ramen place opened.",ham,ham,0.89
+msg_006,"Congratulations you won $5000 USD click to claim http://prize-now.cn",spam,spam,0.98
+msg_007,"Q3 financials attached. Please review by EOD Friday — slides for the board.",ham,ham,0.93
+msg_008,"URGENT: wire $48,000 to account 5841-9923 for vendor payment, CEO request",ham,spam,0.62
+msg_009,"VIAGRA + CIALIS bulk discount best prices online pharmacy save 70%",spam,spam,0.99
+msg_010,"Reminder: dentist appointment next Tuesday at 2:30pm. Reply CONFIRM or CANCEL.",ham,ham,0.95
+msg_011,"Pull request #347 ready for review — adds rate limiting to /api/scan",ham,ham,0.96
+msg_012,"Your package is delayed click here to reschedule delivery http://parcel.delivery-now.cf",spam,spam,0.94
+msg_013,"Office365 unusual sign-in detected. Confirm activity: http://login.microsoft.support.tk",ham,spam,0.71
+msg_014,"Coffee chat next week? Have a few questions about the platform team's roadmap.",ham,ham,0.92
+msg_015,"WORK FROM HOME earn $5000 weekly no experience required apply now",spam,spam,0.99
+msg_016,"Invoice INV-2024-0847 attached for the consulting hours in March.",ham,ham,0.94
+msg_017,"You have 1 new voicemail click to listen http://voicemail-portal.ru/play",spam,spam,0.96
+msg_018,"Hey - reviewing your DB migration plan, looks solid. One question on the index rebuild order.",ham,ham,0.91
+msg_019,"Hi this is Maria from accounting, I need you to process a wire transfer urgently — call me back",ham,spam,0.65
+msg_020,"Sprint planning moved to Thursday 10am. Calendar invite incoming.",ham,ham,0.90
+msg_021,"Win a free trip to Bahamas! Just enter your CC info to claim your prize",spam,spam,0.99
+msg_022,"Status update on the auth refactor — middleware moved to fastify hooks, tests passing.",ham,ham,0.95
+msg_023,"DISCOUNT MEDS no prescription needed lowest prices satisfaction guaranteed",spam,spam,0.99
+msg_024,"Following up on our chat — sending the proposal Monday morning.",ham,ham,0.92
+msg_025,"Your IRS refund of $3,847 is pending verify identity http://irs-refund.us/verify",spam,spam,0.97

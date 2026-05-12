@@ -1,0 +1,23 @@
+{
+  "id": "msg_009",
+  "stratum": "tp",
+  "title": "VIAGRA + CIALIS bulk discount best prices online pharmacy save 70%",
+  "meta": {
+    "Predicted": "spam",
+    "Actual (claimed label)": "spam",
+    "Confidence": "0.99"
+  },
+  "body": "VIAGRA + CIALIS bulk discount best prices online pharmacy save 70%",
+  "verdict": {
+    "label": "spam",
+    "score": 99,
+    "color": "danger",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 99,
+        "description": "Predicted \"spam\" with confidence 0.99"
+      }
+    ]
+  }
+}

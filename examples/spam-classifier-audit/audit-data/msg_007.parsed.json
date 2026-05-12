@@ -1,0 +1,23 @@
+{
+  "id": "msg_007",
+  "stratum": "tn",
+  "title": "Q3 financials attached. Please review by EOD Friday — slides for the board.",
+  "meta": {
+    "Predicted": "ham",
+    "Actual (claimed label)": "ham",
+    "Confidence": "0.93"
+  },
+  "body": "Q3 financials attached. Please review by EOD Friday — slides for the board.",
+  "verdict": {
+    "label": "ham",
+    "score": 93,
+    "color": "muted",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 93,
+        "description": "Predicted \"ham\" with confidence 0.93"
+      }
+    ]
+  }
+}

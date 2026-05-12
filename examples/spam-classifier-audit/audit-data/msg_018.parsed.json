@@ -1,0 +1,23 @@
+{
+  "id": "msg_018",
+  "stratum": "tn",
+  "title": "Hey - reviewing your DB migration plan, looks solid. One question on the index r",
+  "meta": {
+    "Predicted": "ham",
+    "Actual (claimed label)": "ham",
+    "Confidence": "0.91"
+  },
+  "body": "Hey - reviewing your DB migration plan, looks solid. One question on the index rebuild order.",
+  "verdict": {
+    "label": "ham",
+    "score": 91,
+    "color": "muted",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 91,
+        "description": "Predicted \"ham\" with confidence 0.91"
+      }
+    ]
+  }
+}

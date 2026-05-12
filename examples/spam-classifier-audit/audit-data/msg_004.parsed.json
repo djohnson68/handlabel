@@ -1,0 +1,30 @@
+{
+  "id": "msg_004",
+  "stratum": "tp",
+  "title": "Dear customer your account will be suspended verify here http://bank-verify.tk/l",
+  "meta": {
+    "Predicted": "spam",
+    "Actual (claimed label)": "spam",
+    "Confidence": "0.97"
+  },
+  "body": "Dear customer your account will be suspended verify here http://bank-verify.tk/login",
+  "annotations": [
+    {
+      "label": "URL",
+      "value": "http://bank-verify.tk/login",
+      "tag": "bank-verify.tk"
+    }
+  ],
+  "verdict": {
+    "label": "spam",
+    "score": 97,
+    "color": "danger",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 97,
+        "description": "Predicted \"spam\" with confidence 0.97"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "msg_010",
+  "stratum": "tn",
+  "title": "Reminder: dentist appointment next Tuesday at 2:30pm. Reply CONFIRM or CANCEL.",
+  "meta": {
+    "Predicted": "ham",
+    "Actual (claimed label)": "ham",
+    "Confidence": "0.95"
+  },
+  "body": "Reminder: dentist appointment next Tuesday at 2:30pm. Reply CONFIRM or CANCEL.",
+  "verdict": {
+    "label": "ham",
+    "score": 95,
+    "color": "muted",
+    "signals": [
+      {
+        "name": "ClassifierPrediction",
+        "weight": 95,
+        "description": "Predicted \"ham\" with confidence 0.95"
+      }
+    ]
+  }
+}
